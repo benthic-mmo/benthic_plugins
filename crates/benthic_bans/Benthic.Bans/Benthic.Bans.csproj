@@ -1,36 +1,33 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <OutputType>Library</OutputType>
-    <AssemblyName>Benthic.Bans</AssemblyName>
-    <RootNamespace>Benthic.Bans</RootNamespace>
-
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-
-    <OpenSimBin Condition="'$(OpenSimBin)' == ''">
-      $(MSBuildThisFileDirectory)../../opensim/bin
-    </OpenSimBin>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <Reference Include="OpenSim.Services.Interfaces">
-      <HintPath>$(OpenSimBin)/OpenSim.Services.Interfaces.dll</HintPath>
-      <Private>false</Private>
+﻿<Project Sdk="Microsoft.NET.Sdk">  
+  <PropertyGroup>  
+    <TargetFramework>net8.0</TargetFramework>  
+    <AssemblyName>Benthic.Bans</AssemblyName>  
+    <Nullable>disable</Nullable>  
+  </PropertyGroup>  
+  <ItemGroup>  
+    <Reference Include="OpenSim.Services.Interfaces">  
+      <HintPath>$(OpenSimBin)/OpenSim.Services.Interfaces.dll</HintPath>  
     </Reference>
-
-    <Reference Include="Nini">
-      <HintPath>$(OpenSimBin)/Nini.dll</HintPath>
-      <Private>false</Private>
+    <Reference Include="OpenSim.Framework">  
+      <HintPath>$(OpenSimBin)/OpenSim.Framework.dll</HintPath>  
+    </Reference>  
+    <Reference Include="OpenSim.Services.Base">  
+      <HintPath>$(OpenSimBin)/OpenSim.Services.Base.dll</HintPath>  
+    </Reference>  
+    <Reference Include="OpenSim.Server.Base">  
+      <HintPath>$(OpenSimBin)/OpenSim.Server.Base.dll</HintPath>  
+    </Reference>  
+    <Reference Include="Nini">  
+      <HintPath>$(OpenSimBin)/Nini.dll</HintPath>  
+    </Reference>  
+    <Reference Include="log4net">  
+      <HintPath>$(OpenSimBin)/log4net.dll</HintPath>  
     </Reference>
-
-    <Reference Include="log4net">
-      <HintPath>$(OpenSimBin)/log4net.dll</HintPath>
-      <Private>false</Private>
+    <Reference Include="OpenSim.Server.Handlers.Base">
+      <HintPath>$(OpenSimBin)/OpenSim.Server.Handlers.Base.dll</HintPath>
     </Reference>
-  </ItemGroup>
-
+    <Reference Include="OpenSim.Framework.Servers.HttpServer">
+      <HintPath>$(OpenSimBin)/OpenSim.Framework.Servers.HttpServer.dll</HintPath>
+    </Reference>
+  </ItemGroup>  
 </Project>
-
-

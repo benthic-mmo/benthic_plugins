@@ -14,6 +14,22 @@ namespace Benthic.Bans;
 /// </summary>
 public sealed class BenthicBansService : IBansService
 {
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]  
+    private delegate void BenthicLogCallback(int level, IntPtr message);  
+      
+    [DllImport("benthic_bans", CallingConvention = CallingConvention.Cdecl)]  
+    private static extern void benthic_bans_set_log_callback(BenthicLogCallback callback);  
+      
+    // Static field so the delegate isn't garbage-collected while Rust holds the pointer.  
+    private static readonly BenthicLogCallback LogCallback = (level, ptr) =>  
+    {  
+        string message = Marshal.PtrToStringUTF8(ptr) ?? "";  
+        if (level == 1)  
+            Log.Error($"[benthic_bans] {message}");  
+        else  
+            Log.Info($"[benthic_bans] {message}");  
+    };
+
     private static readonly ILog Log =
         LogManager.GetLogger(typeof(BenthicBansService));
 
@@ -34,17 +50,18 @@ public sealed class BenthicBansService : IBansService
     /// <summary>
     /// Initializes rust lib using the db path configured by the GateKeeperService section in the robust.ini 
     /// </summary>
-    public BenthicBansService(IConfigSource config)
-    {
-        string path = config.Configs["GatekeeperService"]
-            .GetString("BansDatabase", "");
-
-        // fail initialization if the path is missing, or Rust fails to initialize
-        if (string.IsNullOrWhiteSpace(path) ||
-            benthic_bans_init(Utf8(path)) != 0)
-            throw new Exception("Failed to initialize Benthic bans.");
-        
-        Log.Info("Benthic bans initialized.");
+    public BenthicBansService(IConfigSource config)  
+    {  
+        benthic_bans_set_log_callback(LogCallback);  
+      
+        string path = config.Configs["GatekeeperService"]  
+            ?.GetString("BansDatabasePath", "") ?? "";  
+      
+        int rc = benthic_bans_init(Utf8(path));  
+        if (string.IsNullOrWhiteSpace(path) || rc != 0)  
+            throw new Exception($"Failed to initialize Benthic bans (init returned {rc}).");  
+      
+        Log.Info("Benthic bans initialized.");  
     }
 
     /// <summary>

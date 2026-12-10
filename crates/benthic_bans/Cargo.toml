@@ -7,4 +7,9 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
-rusqlite = { version = "0.38", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
+sqlx = {
+    version = "0.8",
+    features = ["runtime-tokio", "sqlite"]
+}
+
