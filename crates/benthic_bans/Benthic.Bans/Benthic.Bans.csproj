@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Benthic.Bans</AssemblyName>
+    <RootNamespace>Benthic.Bans</RootNamespace>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <OpenSimBin Condition="'$(OpenSimBin)' == ''">
+      $(MSBuildThisFileDirectory)../../opensim/bin
+    </OpenSimBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="OpenSim.Services.Interfaces">
+      <HintPath>$(OpenSimBin)/OpenSim.Services.Interfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Nini">
+      <HintPath>$(OpenSimBin)/Nini.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="log4net">
+      <HintPath>$(OpenSimBin)/log4net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
+
+

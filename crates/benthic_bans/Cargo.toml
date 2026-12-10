@@ -1,0 +1,10 @@
+[package]
+name = "benthic_bans"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rusqlite = { version = "0.38", features = ["bundled"] }
