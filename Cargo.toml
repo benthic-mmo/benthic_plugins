@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/benthic_bans",
+    "crates/benthic_reports",
 ]
 
 [workspace.package]

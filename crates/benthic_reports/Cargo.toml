@@ -1,0 +1,15 @@
+[package]
+name = "benthic_reports"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
+sqlx = {
+    version = "0.8",
+    features = ["runtime-tokio", "sqlite"]
+}
+

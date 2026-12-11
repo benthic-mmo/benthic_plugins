@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">  
+  <PropertyGroup>  
+    <TargetFramework>net8.0</TargetFramework>  
+    <AssemblyName>Benthic.Reports</AssemblyName>  
+    <Nullable>disable</Nullable>  
+  </PropertyGroup>  
+  <ItemGroup>  
+    <Reference Include="OpenSim.Framework">  
+      <HintPath>$(OpenSimBin)/OpenSim.Framework.dll</HintPath>  
+    </Reference>  
+    <Reference Include="OpenSim.Region.Framework">  
+      <HintPath>$(OpenSimBin)/OpenSim.Region.Framework.dll</HintPath>  
+    </Reference>  
+    <Reference Include="OpenMetaverse">  
+      <HintPath>$(OpenSimBin)/OpenMetaverse.dll</HintPath>  
+    </Reference>  
+    <Reference Include="OpenMetaverseTypes">  
+      <HintPath>$(OpenSimBin)/OpenMetaverseTypes.dll</HintPath>  
+    </Reference>  
+    <Reference Include="Mono.Addins">  
+      <HintPath>$(OpenSimBin)/Mono.Addins.dll</HintPath>  
+    </Reference>  
+    <Reference Include="Nini">  
+      <HintPath>$(OpenSimBin)/Nini.dll</HintPath>  
+    </Reference>  
+    <Reference Include="log4net">  
+      <HintPath>$(OpenSimBin)/log4net.dll</HintPath>  
+    </Reference>  
+  </ItemGroup> 
+</Project>
