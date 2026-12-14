@@ -170,27 +170,16 @@ pub extern "C" fn benthic_reports_init(path: *const c_char) -> i32 {
     0
 }
 
-/// Stores an abuse report. All string args are NUL-terminated UTF-8.  
-/// Returns 0 on success, nonzero on failure.  
 #[unsafe(no_mangle)]
 pub extern "C" fn benthic_store_report(
     reporter_id: *const c_char,
-    region_name: *const c_char,
     abuser_id: *const c_char,
+    region_name: *const c_char,
     category: i32,
-    check_flags: i32,
-    report_type: i32,
-    object_id: *const c_char,
-    position_x: f64,
-    position_y: f64,
-    position_z: f64,
-    screenshot_id: *const c_char,
     summary: *const c_char,
     details: *const c_char,
 ) -> i32 {
-    // reporter_id and region_name are always present in a real report;
-    // the rest may legitimately be null/zero UUIDs, so pass them through
-    // as Option<String> and let report.rs decide how to normalize.
+    // reporter_id and region_name are always present in a real report.
     let (Some(reporter_id), Some(region_name)) =
         (read_string(reporter_id), read_string(region_name))
     else {
@@ -206,11 +195,6 @@ pub extern "C" fn benthic_store_report(
         region_name,
         abuser_id: read_string(abuser_id),
         category,
-        check_flags,
-        report_type,
-        object_id: read_string(object_id),
-        position: (position_x, position_y, position_z),
-        screenshot_id: read_string(screenshot_id),
         summary: read_string(summary),
         details: read_string(details),
     };
