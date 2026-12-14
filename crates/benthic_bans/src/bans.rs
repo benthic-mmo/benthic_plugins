@@ -37,7 +37,7 @@ pub(crate) async fn check_ban(
     }
 }
 
-/// Logs all users coming in from Hypergrid.
+/// Logs unique users.
 /// This enables building a moderation interface to ban users easily.
 pub(crate) async fn log_user(
     pool: &SqlitePool,
@@ -47,12 +47,18 @@ pub(crate) async fn log_user(
     origin: &str,
 ) -> Result<(), sqlx::Error> {
     sqlx::query(
-        "INSERT INTO user_log (
+        r#"
+        INSERT INTO user_log (
             user_id,
             ip,
             id0,
             grid
-        ) VALUES (?1, ?2, ?3, ?4)",
+        ) VALUES (?1, ?2, ?3, ?4)
+        ON CONFLICT(user_id, grid) DO UPDATE SET
+            last_visit = CURRENT_TIMESTAMP,
+            visit_count = visit_count + 1,
+            ip = excluded.ip
+        "#,
     )
     .bind(user_id)
     .bind(ip)
